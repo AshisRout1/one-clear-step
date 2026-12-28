@@ -30,6 +30,24 @@
         <div class="list-actions"><button id="pick" class="button button-primary" type="button">Find my next step <span>→</span></button><button id="clear-done" class="text-button" type="button" disabled>Clear completed</button></div>
       </div>
     </section>
+    <section class="panel chat-panel" aria-labelledby="chat-heading">
+      <div class="section-heading"><div><p class="eyebrow">Let the little things be easy</p><h2 id="chat-heading">Quick assistant</h2></div><span class="step-number">03</span></div>
+      <p class="chat-intro">Tell me what to do with your list. This helper runs here in your browser; your messages stay on this device.</p>
+      <div id="chat-log" class="chat-log" role="log" aria-label="Assistant conversation" aria-live="polite">
+        <p class="chat-message bot">Hi! I can help with your list. Try one of these:</p>
+        <div class="chat-prompts" aria-label="Suggested commands">
+          <button type="button" data-command="next">What should I do next?</button>
+          <button type="button" data-command="list">Show my tasks</button>
+          <button type="button" data-command="help">See commands</button>
+        </div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <label class="sr-only" for="chat-input">Message the quick assistant</label>
+        <input id="chat-input" name="message" maxlength="160" placeholder="Try “add call the dentist” or “done email Sam”" autocomplete="off">
+        <button class="button button-primary" type="submit">Send <span>→</span></button>
+      </form>
+      <p class="chat-help">Commands: <code>add …</code>, <code>next</code>, <code>done …</code>, <code>remove …</code>, <code>list</code>, <code>clear completed</code>.</p>
+    </section>
     <p class="gentle-note">You don’t have to do everything today. Just begin where you are.</p>
   </main>
   <footer><span>One Clear Step</span><span>Simple by design. Private by default.</span></footer>

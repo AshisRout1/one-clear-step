@@ -1,16 +1,45 @@
 import { chooseNext, cleanTask, loadTasks, saveTasks } from "./core.js";
+import { parseCommand, runCommand } from "./chat.js";
 
 const $ = selector => document.querySelector(selector);
 const form = $("#task-form");
 const list = $("#task-list");
 const suggestion = $("#suggestion");
 const status = $("#status");
+const chatLog = $("#chat-log");
+const chatForm = $("#chat-form");
 let tasks = loadTasks(localStorage);
 let selectedId = null;
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const store = () => saveTasks(localStorage, tasks);
 const dateLabel = value => value ? new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+
+function addChatMessage(role, message) {
+  const bubble = document.createElement("p");
+  bubble.className = `chat-message ${role}`;
+  bubble.textContent = message;
+  chatLog.append(bubble);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function sendChatCommand(message) {
+  const text = message.trim();
+  if (!text) return;
+  addChatMessage("user", text);
+  const command = parseCommand(text);
+  const result = runCommand(command, tasks, { id: crypto.randomUUID(), createdAt: Date.now() });
+  tasks = result.tasks;
+  if (["add", "done", "remove", "clear"].includes(command.type)) store();
+  selectedId = result.task?.id ?? null;
+  render();
+  if (result.task) {
+    $("#suggested-title").textContent = result.task.title;
+    suggestion.hidden = false;
+  }
+  addChatMessage("bot", result.reply);
+  status.textContent = result.reply;
+}
 
 function render() {
   const active = tasks.filter(task => !task.done);
@@ -60,5 +89,16 @@ list.addEventListener("click", event => {
 });
 $("#clear-done").addEventListener("click", () => {
   tasks = tasks.filter(task => !task.done); store(); render(); status.textContent = "Completed actions cleared.";
+});
+chatForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const input = $("#chat-input");
+  sendChatCommand(input.value);
+  input.value = "";
+  input.focus();
+});
+$("#chat-log").addEventListener("click", event => {
+  const command = event.target.closest("[data-command]")?.dataset.command;
+  if (command) sendChatCommand(command);
 });
 render();

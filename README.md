@@ -25,6 +25,19 @@ Open <http://127.0.0.1:4173>. Press `Ctrl+C` in the terminal to stop the server.
 3. Select **Find my next step** for a suggestion, or pick any task from the list.
 4. Mark a task done when it is finished. Use **Clear completed** to tidy up.
 
+## Quick assistant
+
+Use the assistant under the list to do common actions in a short command:
+
+- `add call the dentist` — adds a 20-minute action with default effort and importance.
+- `next` — picks a suggested action using the same visible scoring rules as the button above.
+- `done call the dentist` — marks a matching open action complete.
+- `remove call the dentist` — removes a matching open action.
+- `list` — summarizes open actions.
+- `clear completed` — removes completed actions.
+
+If a phrase matches several actions, the assistant asks for a more specific phrase instead of guessing. It is a small command-based helper, not an open-ended AI chatbot; commands run locally and do not send task text anywhere.
+
 The suggestion favors important, quick, low-effort work. A small urgency boost applies to tasks due today or overdue. Every task gets a tiny tie-breaker derived from its stable ID, so the ordering stays consistent. This is a nudge, not a claim to know your priorities.
 
 ## Develop

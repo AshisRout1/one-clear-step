@@ -20,10 +20,10 @@ Build a static HTML/CSS/JavaScript app with no runtime dependencies. Split pure 
 Ranking: importance contributes 8/18/30 points; shorter estimates get a small bounded bonus; effort costs 0/7/14; due today or overdue adds 18. A stable ID hash breaks close ties. Completed tasks are excluded. All weights are intentionally easy to inspect and tune.
 
 ### 3. Build
-Implemented the responsive interface, keyboard-accessible form and controls, live status announcements, local storage, deterministic ranking, a loopback-only Node static server, and dependency-free tests. Added a GitHub Actions workflow to run the test suite on pushes and pull requests.
+Implemented the responsive interface, keyboard-accessible form and controls, live status announcements, local storage, deterministic ranking, a loopback-only Node static server, and dependency-free tests. Added a command-based assistant for adding, suggesting, completing, removing, listing, and clearing actions. Ambiguous title matches ask for clarification. Assistant commands run in the browser without calling an external model or sending task data away. GitHub Actions runs tests on pushes and pull requests.
 
 ### 4. Test
-`npm test` runs four focused Node built-in tests: input normalization and bounds, completion exclusion and priority, due-date urgency, and valid/malformed persistence. All four pass. The server starts on `127.0.0.1:4173`; in-app browser verification was blocked by its inability to reach the local server.
+`npm test` runs eight Node built-in tests covering task normalization, ranking, urgency, storage recovery, assistant command parsing, add/complete/remove actions, ambiguity handling, and list/next/clear behavior. All eight pass.
 
 ### 5. Review
 See `REVIEW.md` for final code/UX review, verification results, and known limitations.

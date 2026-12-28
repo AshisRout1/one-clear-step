@@ -7,10 +7,12 @@
 - Malformed local storage falls back to an empty list instead of breaking startup.
 - The interface includes semantic labels, keyboard focus styling, a live status region, and responsive layout.
 - The ranking is visible in source and described in the README; it makes no claim to understand context.
+- The quick assistant uses explicit, documented commands. It does not pretend to understand arbitrary requests and does not call an AI service.
+- Ambiguous task-title matches return a clarification prompt rather than changing multiple tasks.
 
 ## Verification
 
-- `npm test`: 4 tests passed.
+- `npm test`: 8 tests passed.
 - The Node server starts and serves the app on loopback.
 - Automated visual/browser interaction review was not completed: the available in-app browser could not connect to `127.0.0.1:4173` and reported `ERR_CONNECTION_TIMED_OUT`.
 
@@ -19,6 +21,7 @@
 - Data is tied to one browser profile and has no export, import, or synchronization.
 - Date urgency compares calendar date strings using the user's local date from the browser. Exact due times and timezone semantics are out of scope.
 - The static app requires a modern browser with ES module and local-storage support. Run the included local server to load modules reliably.
+- The assistant only supports the documented command patterns; it is not a general-purpose conversational model.
 - No automated browser or screen-reader audit has been performed.
 
 ## Follow-up ideas
