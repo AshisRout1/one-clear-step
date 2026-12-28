@@ -6,7 +6,7 @@ A quiet, local-first task picker for days when the list feels bigger than the da
 
 ## Live app
 
-Open [One Clear Step on GitHub Pages](https://ashisrout1.github.io/one-clear-step/).
+Open [One Clear Step on GitHub Pages](https://ashisrout1.github.io/one-clear-step/?v=1.1.0).
 
 ## Run it
 

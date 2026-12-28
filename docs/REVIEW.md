@@ -14,7 +14,8 @@
 
 - `npm test`: 8 tests passed.
 - The Node server starts and serves the app on loopback.
-- Automated visual/browser interaction review was not completed: the available in-app browser could not connect to `127.0.0.1:4173` and reported `ERR_CONNECTION_TIMED_OUT`.
+- Live-page smoke check confirmed the assistant can add and remove a task; the temporary test action was removed.
+- The in-app browser could not reach the local preview at `127.0.0.1:4173` (`ERR_CONNECTION_TIMED_OUT`), so the live page was used for interaction review.
 
 ## Limitations
 
