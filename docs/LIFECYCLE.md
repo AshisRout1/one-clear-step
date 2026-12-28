@@ -5,9 +5,9 @@
 
 **Audience:** anyone who wants a lightweight private way to externalize tasks and choose one manageable action.
 
-**Promise:** add actions with importance, effort, time, and optional due dates; get one explainable suggestion; finish or remove items. The app works offline after loading and stores data in browser local storage.
+**Promise:** add actions with importance, effort, time, and optional due dates; get one explainable suggestion; finish or remove items. The app works offline and stores data in browser local storage.
 
-**Boundaries:** no account, sync, server, notifications, collaboration, or AI-generated advice. Task content stays in the browser. The ranking is a transparent heuristic and users can ignore it.
+**Boundaries:** no account, sync, server-side data, notifications, collaboration, or AI-generated advice. Task content stays in the browser. The ranking is a transparent heuristic and users can ignore it.
 
 ## Stage record
 
@@ -20,29 +20,32 @@ Build a static HTML/CSS/JavaScript app with no runtime dependencies. Split pure 
 Ranking: importance contributes 8/18/30 points; shorter estimates get a small bounded bonus; effort costs 0/7/14; due today or overdue adds 18. A stable ID hash breaks close ties. Completed tasks are excluded. All weights are intentionally easy to inspect and tune.
 
 ### 3. Build
-Implemented the responsive interface, keyboard-accessible form and controls, live status announcements, local storage, deterministic ranking, and dependency-free tests. Added a GitHub Actions workflow to run the test suite on pushes and pull requests.
+Implemented the responsive interface, keyboard-accessible form and controls, live status announcements, local storage, deterministic ranking, a loopback-only Node static server, and dependency-free tests. Added a GitHub Actions workflow to run the test suite on pushes and pull requests.
 
 ### 4. Test
-`npm test` runs four focused Node built-in tests: input normalization and bounds, completion exclusion and priority, due-date urgency, and valid/malformed persistence. Manual browser review is recorded below after final checks.
+`npm test` runs four focused Node built-in tests: input normalization and bounds, completion exclusion and priority, due-date urgency, and valid/malformed persistence. All four pass. The server starts on `127.0.0.1:4173`; in-app browser verification was blocked by its inability to reach the local server.
 
 ### 5. Review
-See `REVIEW.md` for the final code and UX review, observed limitations, and follow-up ideas.
+See `REVIEW.md` for final code/UX review, verification results, and known limitations.
 
 ### 6. Document
-This README covers use, setup, privacy, storage, tests, and project layout. `AGENTS.md` documents repository-specific rules. This evidence file records decisions and stages.
+The README covers use, setup, privacy, storage, tests, and project layout. `AGENTS.md` documents repository-specific rules. This evidence file records decisions and stages; `RELEASE.md` gives release setup.
 
 ### 7. Ship
-Runnable release: open `index.html` in a modern browser. No install is needed. `npm test` needs Node.js 20+. The app can also be served as static files. Source is intended to be published as a public GitHub repository; its release link is recorded in the root README once publication is available.
+Runnable release: download/extract the `one-clear-step-v1.0.0.zip` bundle, run `node serve.mjs`, and open `http://127.0.0.1:4173`. No package install is needed. Node.js 20+ is required. A public GitHub repository is prepared locally and publication is the remaining external action. No hosted deployment is claimed.
 
 ### 8. Automate
 `.github/workflows/ci.yml` runs `npm test` for pushes and pull requests using Node.js 20. This keeps validation attached to proposed changes.
 
 ## Capabilities and models
 
-- **Codex capabilities used:** repository planning, multi-file implementation, test authoring, documentation, and local command execution.
+- **Codex capabilities used:** repository planning, multi-file implementation, test authoring, documentation, git commit history, and local command execution.
 - **Models used:** GPT-6 (Codex, this session). No external model API is called by the app.
 - **Human review:** the project owner should review the ranking weights and browser behavior before relying on the suggestion.
 
-## Evidence to refresh before publication
+## Commit history
 
-Record actual commit hashes and the public repository URL after publication. Add a screenshot or CI run link if available. Do not claim a hosted deployment unless one exists.
+- `c9b1cd2` — Plan and build One Clear Step core
+- `54e4f74` — Add local-first task picker interface
+- `ef7c2c6` — Document lifecycle and automate checks
+- Release commit: recorded after final test and bundle creation.
