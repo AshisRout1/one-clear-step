@@ -32,10 +32,10 @@ See `REVIEW.md` for final code/UX review, verification results, and known limita
 The README covers use, setup, privacy, storage, tests, and project layout. `AGENTS.md` documents repository-specific rules. This evidence file records decisions and stages; `RELEASE.md` gives release setup.
 
 ### 7. Ship
-Runnable release: download/extract the `one-clear-step-v1.0.0.zip` bundle, run `node serve.mjs`, and open `http://127.0.0.1:4173`. No package install is needed. Node.js 20+ is required. A public GitHub repository is prepared locally and publication is the remaining external action. No hosted deployment is claimed.
+Live app: https://ashisrout1.github.io/one-clear-step/. Runnable release: download/extract the `one-clear-step-v1.0.0.zip` bundle, run `node serve.mjs`, and open `http://127.0.0.1:4173`. No package install is needed. Node.js 20+ is required. Source and commit history are public at https://github.com/AshisRout1/one-clear-step.
 
 ### 8. Automate
-`.github/workflows/ci.yml` runs `npm test` for pushes and pull requests using Node.js 20. This keeps validation attached to proposed changes.
+`.github/workflows/ci.yml` runs `npm test` for pushes and pull requests using Node.js 20. `.github/workflows/pages.yml` publishes the static site on pushes to `main`. This keeps validation and deployment attached to repository changes.
 
 ## Capabilities and models
 

@@ -18,5 +18,5 @@ Run `npm test` in the same folder to verify the core logic.
 
 - Version: 1.0.0
 - Test status: 4 passing Node tests
-- Source repository history: see the GitHub repository when publication is complete.
-- No hosted deployment is included in this release.
+- Source and commit history: <https://github.com/AshisRout1/one-clear-step>
+- Live app: <https://ashisrout1.github.io/one-clear-step/>

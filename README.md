@@ -4,6 +4,10 @@ A quiet, local-first task picker for days when the list feels bigger than the da
 
 **No account, install, or third-party dependency needed.** Run it on your computer; tasks stay in this browser's local storage.
 
+## Live app
+
+Open [One Clear Step on GitHub Pages](https://ashisrout1.github.io/one-clear-step/).
+
 ## Run it
 
 Requires Node.js 20+. From this folder:
@@ -41,6 +45,7 @@ Data is stored only in this browser under the `one-clear-step.tasks.v1` local-st
 - `docs/LIFECYCLE.md` records the eight challenge stages and project decisions.
 - `docs/REVIEW.md` records the final review and known limitations.
 - `.github/workflows/ci.yml` runs tests on pushes and pull requests.
+- `.github/workflows/pages.yml` deploys the app to GitHub Pages when `main` changes.
 
 ## License
 
