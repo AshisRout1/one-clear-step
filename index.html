@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="A calm, private task picker for finding one realistic next step.">
+  <title>One Clear Step</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="One Clear Step home"><span class="brand-mark">↗</span> one clear step</a><span class="local-tag"><span></span> stays on this device</span></header>
+  <main id="top">
+    <section class="intro"><p class="eyebrow">A little room to think</p><h1>Too much on your mind?<br><em>Start with one thing.</em></h1><p class="lede">Put the swirl somewhere safe. We’ll help you find a small, useful place to begin.</p></section>
+    <section class="workspace" aria-label="Your actions">
+      <div class="panel add-panel"><div class="section-heading"><div><p class="eyebrow">Get it out of your head</p><h2>Add an action</h2></div><span class="step-number">01</span></div>
+        <form id="task-form">
+          <label for="title">What needs doing?</label><input id="title" name="title" maxlength="120" placeholder="e.g. Send the project update" required autocomplete="off">
+          <div class="form-grid"><div><label for="importance">Importance</label><select id="importance" name="importance"><option value="medium">Matters</option><option value="high">Really matters</option><option value="low">Nice to do</option></select></div>
+          <div><label for="effort">Effort</label><select id="effort" name="effort"><option value="steady">Some focus</option><option value="light">Pretty easy</option><option value="heavy">A lot of energy</option></select></div></div>
+          <div class="form-grid"><div><label for="minutes">Time needed</label><select id="minutes" name="minutes"><option value="10">About 10 min</option><option value="20" selected>About 20 min</option><option value="30">About 30 min</option><option value="60">About an hour</option><option value="120">A few hours</option></select></div>
+          <div><label for="due">Due date <span class="optional">optional</span></label><input id="due" name="due" type="date"></div></div>
+          <button class="button button-quiet" type="submit"><span>＋</span> Add to list</button>
+        </form>
+      </div>
+      <div class="panel list-panel"><div class="section-heading"><div><p class="eyebrow">Make a little progress</p><h2>Your actions <span id="count" class="count"></span></h2></div><span class="step-number">02</span></div>
+        <div id="suggestion" class="suggestion" hidden><span class="spark">✳</span><div><p class="eyebrow">A good place to start</p><strong id="suggested-title"></strong></div><button id="dismiss" class="dismiss" aria-label="Dismiss suggestion" onclick="document.querySelector('#suggestion').hidden=true">×</button></div>
+        <ul id="task-list" class="task-list" aria-label="Action list"></ul>
+        <div id="empty" class="empty"><span class="empty-illustration">↘</span><h3>Your list can be small.</h3><p>Add what’s on your mind, then let one thing be enough for now.</p></div>
+        <div class="list-actions"><button id="pick" class="button button-primary" type="button">Find my next step <span>→</span></button><button id="clear-done" class="text-button" type="button" disabled>Clear completed</button></div>
+      </div>
+    </section>
+    <p class="gentle-note">You don’t have to do everything today. Just begin where you are.</p>
+  </main>
+  <footer><span>One Clear Step</span><span>Simple by design. Private by default.</span></footer>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

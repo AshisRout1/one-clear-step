@@ -1,0 +1,8 @@
+{
+  "name": "one-clear-step",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "A local-first app for choosing one realistic next action.",
+  "scripts": { "test": "node --test" }
+}
